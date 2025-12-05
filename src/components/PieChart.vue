@@ -89,7 +89,7 @@ const initChart = () => {
 
 // 渲染图表
 const renderChart = () => {
-  if (!chartInstance.value || !props.data || props.data.length === 0) return
+  if (!chartInstance.value || !props.data || !Array.isArray(props.data) || props.data.length === 0) return
 
   // 处理数据
   const chartData = props.data.map(item => ({

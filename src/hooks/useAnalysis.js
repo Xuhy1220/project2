@@ -10,17 +10,11 @@ export const useAnalysis = () => {
       dailyUsage: [],
       monthlyComparison: []
     },
-    industryAnalysis: {
-      industryUsage: [],
-      industryGrowth: []
-    },
-    regionAnalysis: {
-      regionUsage: [],
-      regionRanking: []
-    },
-    detailedData: {
-      dailyDetails: [],
-      monthlyDetails: []
+    industryAnalysis: [],
+    regionAnalysis: [],
+    detailData: {
+      total: 0,
+      list: []
     }
   })
   

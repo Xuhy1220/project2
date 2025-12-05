@@ -213,6 +213,7 @@ export const mockAnalysisData = (params = {}) => {
 }
 
 // 模拟告警数据
+// 模拟告警数据
 export const mockAlarmData = (params = {}) => {
   const {
     page = 1,
@@ -250,8 +251,16 @@ export const mockAlarmData = (params = {}) => {
     )
   }
 
+  // 统计不同级别的告警数量
+  const critical = data.filter(item => item.level === '紧急').length
+  const important = data.filter(item => item.level === '重要').length
+  const normal = data.filter(item => item.level === '一般').length
+
   return {
-    list: data,
+    critical,
+    important,
+    normal,
+    alarms: data,
     total: data.length,
     page,
     pageSize

@@ -27,28 +27,40 @@
       <div class="metrics-section">
         <div class="metric-card">
           <h3>总用电量</h3>
-          <p class="metric-value">{{ dashboardData?.totalUsage || 0 }} kWh</p>
-          <p class="metric-growth">+5.2%</p>
+          <p class="metric-value">{{ (dashboardData?.metrics?.totalUsage?.value || 0).toFixed(2) }} kWh</p>
+          <p class="metric-growth">{{ dashboardData?.metrics?.totalUsage?.growth >= 0 ? '+' : ''}}{{ (dashboardData?.metrics?.totalUsage?.growth || 0).toFixed(2) }}%</p>
         </div>
         
         <div class="metric-card">
           <h3>最大负荷</h3>
-          <p class="metric-value">{{ dashboardData?.peakLoad || 0 }} MW</p>
-          <p class="metric-growth">+2.1%</p>
+          <p class="metric-value">{{ (dashboardData?.metrics?.peakDemand?.value || 0).toFixed(2) }} MW</p>
+          <p class="metric-growth">{{ dashboardData?.metrics?.peakDemand?.growth >= 0 ? '+' : ''}}{{ (dashboardData?.metrics?.peakDemand?.growth || 0).toFixed(2) }}%</p>
         </div>
         
         <div class="metric-card">
-          <h3>用电趋势</h3>
-          <p class="metric-value">{{ dashboardData?.trend || 0 }} %</p>
-          <p class="metric-growth">+8.3%</p>
+          <h3>功率因数</h3>
+          <p class="metric-value">{{ (dashboardData?.metrics?.powerFactor?.value || 0).toFixed(4) }}</p>
+          <p class="metric-growth">{{ dashboardData?.metrics?.powerFactor?.growth >= 0 ? '+' : ''}}{{ (dashboardData?.metrics?.powerFactor?.growth || 0).toFixed(4) }}</p>
+        </div>
+        
+        <div class="metric-card">
+          <h3>告警数量</h3>
+          <p class="metric-value">{{ (dashboardData?.metrics?.alarmCount?.value || 0).toFixed(0) }} 条</p>
+          <p class="metric-growth">{{ dashboardData?.metrics?.alarmCount?.growth >= 0 ? '+' : ''}}{{ (dashboardData?.metrics?.alarmCount?.growth || 0).toFixed(2) }}%</p>
         </div>
       </div>
 
       <div class="chart-section">
         <h3>月度用电趋势</h3>
-        <div style="height: 300px; background: #f5f5f5; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
-          <p>图表区域</p>
-        </div>
+        <TrendChart
+          :data="dashboardData?.trendData?.usageTrend || []"
+          :x-field="'date'"
+          :y-field="'value'"
+          :title="'月度用电趋势'"
+          :y-name="'万千瓦时'"
+          :color="'#667eea'"
+          :area-style="true"
+        />
       </div>
     </template>
   </div>
@@ -58,6 +70,7 @@
 import { ref, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
 import { api } from '../mock'
+import TrendChart from '../components/TrendChart.vue'
 
 const loading = ref(false)
 const dashboardData = ref(null)
