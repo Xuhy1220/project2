@@ -2,7 +2,7 @@
   <div class="header-wrapper">
     <div class="header-left">
       <el-icon size="24" color="#4F46E5">
-        <Thunderbolt />
+        <Lightning />
       </el-icon>
       <h1 class="system-title">省级用电量管理系统</h1>
     </div>
@@ -39,7 +39,7 @@
 <script setup>
 import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { Thunderbolt, User, Setting, ArrowRight, ArrowDown } from '@element-plus/icons-vue'
+import { Lightning, User, Setting, ArrowRight, ArrowDown } from '@element-plus/icons-vue'
 
 const userName = ref('管理员')
 

@@ -1,8 +1,9 @@
 <template>
   <div class="dashboard-container">
-    <!-- 筛选区域 -->
-    <div class="filter-section card">
-      <div class="filter-title">区域筛选</div>
+    <h1>数据看板</h1>
+    
+    <div class="filter-section">
+      <label>区域筛选：</label>
       <el-select
         v-model="filterOptions.region"
         placeholder="请选择区域"
@@ -10,219 +11,163 @@
         style="width: 200px"
       >
         <el-option label="全部" value="全部" />
-        <el-option
-          v-for="region in regions"
-          :key="region"
-          :label="region"
-          :value="region"
-        />
+        <el-option label="北京市" value="北京市" />
+        <el-option label="上海市" value="上海市" />
+        <el-option label="广东省" value="广东省" />
       </el-select>
     </div>
 
-    <!-- 数据加载状态 -->
     <el-skeleton
       v-if="loading"
-      :rows="10"
-      :columns="3"
+      :rows="5"
       animated
     />
 
     <template v-else>
-      <!-- 指标卡片区域 -->
       <div class="metrics-section">
-        <el-row :gutter="20">
-          <el-col :span="6">
-            <MetricCard
-              title="总用电量"
-              value="dashboardData.metrics.totalUsage.value"
-              unit="dashboardData.metrics.totalUsage.unit"
-              growth="dashboardData.metrics.totalUsage.growth"
-              icon="Meter"
-              color="#667eea"
-            />
-          </el-col>
-          <el-col :span="6">
-            <MetricCard
-              title="最大负荷"
-              value="dashboardData.metrics.peakDemand.value"
-              unit="dashboardData.metrics.peakDemand.unit"
-              growth="dashboardData.metrics.peakDemand.growth"
-              icon="Speedometer"
-              color="#764ba2"
-            />
-          </el-col>
-          <el-col :span="6">
-            <MetricCard
-              title="功率因数"
-              value="dashboardData.metrics.powerFactor.value"
-              unit="dashboardData.metrics.powerFactor.unit"
-              growth="dashboardData.metrics.powerFactor.growth"
-              icon="Refresh"
-              color="#f093fb"
-            />
-          </el-col>
-          <el-col :span="6">
-            <MetricCard
-              title="告警总数"
-              value="dashboardData.metrics.alarmCount.value"
-              unit="dashboardData.metrics.alarmCount.unit"
-              growth="dashboardData.metrics.alarmCount.growth"
-              icon="Warning"
-              color="#f5576c"
-            />
-          </el-col>
-        </el-row>
+        <div class="metric-card">
+          <h3>总用电量</h3>
+          <p class="metric-value">{{ (dashboardData?.metrics?.totalUsage?.value || 0).toFixed(2) }} kWh</p>
+          <p class="metric-growth">{{ dashboardData?.metrics?.totalUsage?.growth >= 0 ? '+' : ''}}{{ (dashboardData?.metrics?.totalUsage?.growth || 0).toFixed(2) }}%</p>
+        </div>
+        
+        <div class="metric-card">
+          <h3>最大负荷</h3>
+          <p class="metric-value">{{ (dashboardData?.metrics?.peakDemand?.value || 0).toFixed(2) }} MW</p>
+          <p class="metric-growth">{{ dashboardData?.metrics?.peakDemand?.growth >= 0 ? '+' : ''}}{{ (dashboardData?.metrics?.peakDemand?.growth || 0).toFixed(2) }}%</p>
+        </div>
+        
+        <div class="metric-card">
+          <h3>功率因数</h3>
+          <p class="metric-value">{{ (dashboardData?.metrics?.powerFactor?.value || 0).toFixed(4) }}</p>
+          <p class="metric-growth">{{ dashboardData?.metrics?.powerFactor?.growth >= 0 ? '+' : ''}}{{ (dashboardData?.metrics?.powerFactor?.growth || 0).toFixed(4) }}</p>
+        </div>
+        
+        <div class="metric-card">
+          <h3>告警数量</h3>
+          <p class="metric-value">{{ (dashboardData?.metrics?.alarmCount?.value || 0).toFixed(0) }} 条</p>
+          <p class="metric-growth">{{ dashboardData?.metrics?.alarmCount?.growth >= 0 ? '+' : ''}}{{ (dashboardData?.metrics?.alarmCount?.growth || 0).toFixed(2) }}%</p>
+        </div>
       </div>
 
-      <!-- 图表区域 -->
-      <div class="charts-section">
-        <el-row :gutter="20">
-          <el-col :span="16">
-            <CardWithHeader title="用电趋势图">
-              <TrendChart
-                :data="dashboardData.trendData.usageTrend"
-                :x-field="'date'"
-                :y-field="'value'"
-                :title="'用电量趋势'"
-                :y-name="'万千瓦时'"
-                :color="'#667eea'"
-              />
-            </CardWithHeader>
-          </el-col>
-          <el-col :span="8">
-            <CardWithHeader title="行业用电占比">
-              <PieChart
-                :data="dashboardData.industryData"
-                :name-field="'industry'"
-                :value-field="'usage'"
-                :title="'行业用电占比'"
-              />
-            </CardWithHeader>
-          </el-col>
-        </el-row>
-
-        <el-row :gutter="20" style="margin-top: 20px">
-          <el-col :span="12">
-            <CardWithHeader title="负荷趋势图">
-              <TrendChart
-                :data="dashboardData.trendData.demandTrend"
-                :x-field="'date'"
-                :y-field="'value'"
-                :title="'负荷趋势'"
-                :y-name="'万千瓦'"
-                :color="'#764ba2'"
-              />
-            </CardWithHeader>
-          </el-col>
-          <el-col :span="12">
-            <CardWithHeader title="功率因数趋势">
-              <TrendChart
-                :data="dashboardData.trendData.factorTrend"
-                :x-field="'date'"
-                :y-field="'value'"
-                :title="'功率因数趋势'"
-                :y-name="''"
-                :color="'#f093fb'"
-              />
-            </CardWithHeader>
-          </el-col>
-        </el-row>
-      </div>
-
-      <!-- 排名区域 -->
-      <div class="ranking-section">
-        <CardWithHeader title="地区用电排名">
-          <RankingTable :data="dashboardData.regionRanking" />
-        </CardWithHeader>
+      <div class="chart-section">
+        <h3>月度用电趋势</h3>
+        <TrendChart
+          :data="dashboardData?.trendData?.usageTrend || []"
+          :x-field="'date'"
+          :y-field="'value'"
+          :title="'月度用电趋势'"
+          :y-name="'万千瓦时'"
+          :color="'#667eea'"
+          :area-style="true"
+        />
       </div>
     </template>
   </div>
 </template>
 
 <script setup>
-import { ref } from 'vue'
-import { useDashboard } from '../hooks/useDashboard'
-import MetricCard from '../components/MetricCard.vue'
-import CardWithHeader from '../components/CardWithHeader.vue'
+import { ref, onMounted } from 'vue'
+import { ElMessage } from 'element-plus'
+import { api } from '../mock'
 import TrendChart from '../components/TrendChart.vue'
-import PieChart from '../components/PieChart.vue'
-import RankingTable from '../components/RankingTable.vue'
 
-const { loading, dashboardData, filterOptions, refreshData } = useDashboard()
+const loading = ref(false)
+const dashboardData = ref(null)
+const filterOptions = ref({
+  region: '全部'
+})
 
-// 地区列表
-const regions = ref([
-  '北京市', '上海市', '天津市', '重庆市', '河北省', '山西省', '辽宁省',
-  '吉林省', '黑龙江省', '江苏省', '浙江省', '安徽省', '福建省', '江西省',
-  '山东省', '河南省', '湖北省', '湖南省', '广东省', '广西壮族自治区', '海南省',
-  '四川省', '贵州省', '云南省', '陕西省', '甘肃省', '青海省', '内蒙古自治区',
-  '新疆维吾尔自治区', '西藏自治区', '宁夏回族自治区', '台湾省', '香港特别行政区',
-  '澳门特别行政区'
-])
+const fetchDashboardData = async (params = {}) => {
+  loading.value = true
+
+  try {
+    const response = await api.getDashboardData(params)
+    if (response.code === 200) {
+      dashboardData.value = response.data
+    } else {
+      ElMessage.error('获取数据失败：' + response.message)
+    }
+  } catch (error) {
+    ElMessage.error('获取数据失败：' + error.message)
+  } finally {
+    loading.value = false
+  }
+}
+
+onMounted(() => {
+  fetchDashboardData(filterOptions.value)
+})
 </script>
 
-<style lang="scss" scoped>
+<style scoped>
 .dashboard-container {
   padding: 20px;
-  background-color: #f7f9fc;
-  min-height: 100%;
+}
+
+h1 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #333;
 }
 
 .filter-section {
   margin-bottom: 20px;
+  padding: 16px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-.filter-title {
-  font-size: 16px;
-  font-weight: 500;
-  color: #334155;
-  margin-bottom: 16px;
+.filter-section label {
+  margin-right: 12px;
+  color: #666;
 }
 
 .metrics-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
   margin-bottom: 20px;
 }
 
-.charts-section {
+.metric-card {
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  text-align: center;
+}
+
+.metric-card h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+  color: #666;
+}
+
+.metric-value {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.metric-growth {
+  font-size: 14px;
+  color: #10b981;
+}
+
+.chart-section {
   margin-bottom: 20px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-.ranking-section {
-  margin-bottom: 20px;
-}
-
-// 响应式调整
-@media (max-width: 1200px) {
-  .metrics-section {
-    .el-col {
-      margin-bottom: 20px;
-    }
-  }
-}
-
-@media (max-width: 768px) {
-  .dashboard-container {
-    padding: 12px;
-  }
-
-  .metrics-section {
-    .el-col {
-      &:not(:last-child) {
-        margin-bottom: 16px;
-      }
-    }
-  }
-
-  .charts-section {
-    .el-col {
-      margin-bottom: 16px;
-    }
-  }
-
-  .filter-section {
-    .el-select {
-      width: 100% !important;
-    }
-  }
+.chart-section h3 {
+  font-size: 18px;
+  margin-bottom: 16px;
+  color: #333;
 }
 </style>
