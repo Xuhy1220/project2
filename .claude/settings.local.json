@@ -18,7 +18,9 @@
       "Bash(npm run)",
       "Bash(kill:*)",
       "Bash(tree:*)",
-      "Bash(cat:*)"
+      "Bash(cat:*)",
+      "Bash(__NEW_LINE__ cd D:/workSpace/Bytedance/project2)",
+      "Bash(grep:*)"
     ],
     "deny": [],
     "ask": []

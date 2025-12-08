@@ -24,6 +24,12 @@ const routes = [
     name: 'topology',
     component: () => import('../views/Topology.vue'),
     meta: { title: '设备拓扑', icon: 'Connection' }
+  },
+  {
+    path: '/inspection',
+    name: 'inspection',
+    component: () => import('../views/Inspection.vue'),
+    meta: { title: '巡检管理', icon: 'List' }
   }
 ]
 
