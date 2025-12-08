@@ -105,7 +105,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, watch } from 'vue'
+import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { ArrowUp, ArrowDown, Minus, DocumentRemove } from '@element-plus/icons-vue'
 import { formatNumber } from '../utils'
 

@@ -1,4 +1,4 @@
-import { mockDashboardData, mockAnalysisData, mockAlarmData } from './mockData'
+import { mockDashboardData, mockAnalysisData, mockAlarmData, mockTopologyData } from './mockData'
 
 // 模拟API延迟
 const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms))
@@ -31,6 +31,16 @@ export const api = {
     return {
       code: 200,
       data: mockAlarmData(params),
+      message: 'success'
+    }
+  },
+
+  // 获取拓扑数据
+  async getTopologyData(params) {
+    await delay(300 + Math.random() * 200)
+    return {
+      code: 200,
+      data: mockTopologyData(params),
       message: 'success'
     }
   },

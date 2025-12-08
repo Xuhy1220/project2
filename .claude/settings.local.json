@@ -5,7 +5,22 @@
       "Bash(npm ls @element-plus/icons-vue)",
       "Bash(node:*)",
       "Bash(curl:*)",
-      "Bash(wget:*)"
+      "Bash(wget:*)",
+      "Bash(npm run dev)",
+      "Bash(npm run build)",
+      "Bash(npm uninstall sass sass-loader)",
+      "Bash(npm install:*)",
+      "Bash(tasklist:*)",
+      "Bash(taskkill:*)",
+      "Bash(wmic:*)",
+      "Bash(npm run preview)",
+      "Bash(npm run test)",
+      "Bash(npm run)",
+      "Bash(kill:*)",
+      "Bash(tree:*)",
+      "Bash(cat:*)",
+      "Bash(__NEW_LINE__ cd D:/workSpace/Bytedance/project2)",
+      "Bash(grep:*)"
     ],
     "deny": [],
     "ask": []
