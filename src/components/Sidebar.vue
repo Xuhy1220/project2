@@ -25,7 +25,7 @@
 <script setup>
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { Odometer, DataAnalysis, Warning } from '@element-plus/icons-vue'
+import { Odometer, DataAnalysis, Warning, Connection } from '@element-plus/icons-vue'
 
 const router = useRouter()
 
@@ -44,6 +44,11 @@ const menuItems = ref([
     path: '/alarm',
     title: '告警管理',
     icon: Warning
+  },
+  {
+    path: '/topology',
+    title: '设备拓扑',
+    icon: Connection
   }
 ])
 

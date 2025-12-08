@@ -18,6 +18,12 @@ const routes = [
     name: 'alarm',
     component: () => import('../views/Alarm.vue'),
     meta: { title: '告警管理', icon: 'Warning' }
+  },
+  {
+    path: '/topology',
+    name: 'topology',
+    component: () => import('../views/Topology.vue'),
+    meta: { title: '设备拓扑', icon: 'Connection' }
   }
 ]
 
